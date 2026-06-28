@@ -1,0 +1,18 @@
+/* BALDRAM v5 — design tokens */
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Roboto+Serif:ital,wght@0,300;0,400;0,500;1,400&display=swap');
+:root{
+  --paper-0:#F4EEE3;          /* cream bg */
+  --paper-1:#ECE3D2;          /* panel / alt */
+  --ink:#16241E;             /* near-black (brand green) */
+  --ink-1:#46524B;           /* soft ink */
+  --accent:#A5704C;          /* terracota */
+  --accent-d:#8A5A3A;
+  --rule:rgba(22,36,30,.16);
+  --rule-2:rgba(22,36,30,.38);
+  --font-display:'Instrument Serif', Georgia, serif;
+  --font-body:'Roboto Serif', Georgia, serif;
+  --gx:clamp(1.1rem, 3.5vw, 3.5rem);
+  --nav-h:clamp(3.4rem, 6vh, 4.6rem);
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+:root{ --bordo:#491025; --bordo-d:#340917; }
