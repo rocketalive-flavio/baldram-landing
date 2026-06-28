@@ -66,7 +66,8 @@ export function initScissors3D(container) {
 
   // ---- Group holds the recentred model so rotation is around its centre ----
   const model = new THREE.Group();
-  model.rotation.x = -0.16; // gentle flattering tilt
+  model.rotation.x = 0.12;
+  model.rotation.z = 0.62; // lay the scissors on a placed diagonal (not dangling vertical)
   scene.add(model);
 
   let modelMesh = null;
@@ -97,7 +98,7 @@ export function initScissors3D(container) {
 
   // ---- Scroll driver: 0..1 -> two full turns on Y --------------------------
   function setProgress(p) {
-    model.rotation.y = 0.5 + p * Math.PI * 2; // one gentle turn across the whole section
+    model.rotation.y = -0.5 + p * 1.0; // gentle scroll sway (~±29°) — reveals the 3D form without tumbling/"falling"
     render();
   }
 
