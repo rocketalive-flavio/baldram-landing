@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Baldram — Club Barbershop · A base para uma imagem pessoal sólida</title>
+  <meta name="description" content="Mais que uma barbearia, a Baldram é um clube masculino criado para homens que valorizam cuidado, presença e uma imagem sempre alinhada." />
+  <meta name="theme-color" content="#111E1A" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Roboto+Serif:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles/tokens.css" />
+  <link rel="stylesheet" href="../styles/base.css" />
+  <link rel="stylesheet" href="styles/v2.css" />
+  <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+</head>
+<body class="wrap">
+  <a class="skip" href="#sobre">Pular para o conteúdo</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Monogram symbol -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mb" viewBox="0 0 100 120">
+    <path fill="currentColor" d="M30 8h10v104H30z"/>
+    <path fill="currentColor" d="M40 8c26 0 42 14 42 33 0 13-8 22-20 26 14 3 24 13 24 28 0 21-18 33-46 33h-6V96h8c16 0 26-7 26-21 0-13-10-20-27-20h-7V46h6c15 0 24-6 24-19 0-12-9-19-25-19h-5V8z"/>
+  </symbol></svg>
+
+  <!-- Preloader -->
+  <div class="pl" data-pl aria-hidden="true">
+    <div class="pl__mono" data-pl-mono><img src="../assets/logos/mono.svg" alt="Baldram"/></div>
+    <div class="pl__count" data-pl-count>0</div>
+    <div class="pl__bar" data-pl-bar></div>
+  </div>
+
+  <!-- Cursor -->
+  <div class="cur" data-cur aria-hidden="true"></div>
+  <div class="cur-r" data-cur-r aria-hidden="true"></div>
+
+  <!-- Nav -->
+  <nav class="nv" data-nav>
+    <a class="nv__b" href="#top" data-mag><span class="mn"><img src="../assets/logos/mono.svg" alt="Baldram"/></span><span class="nv__bw">Baldram</span></a>
+    <div class="nv__l">
+      <a href="#sobre">Quem somos</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#club">Club</a>
+      <a href="#unidades">Unidades</a>
+      <a class="nv__cta" href="#unidades" data-mag>Agendar</a>
+    </div>
+  </nav>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <header class="hero2" data-section data-index="00">
+      <div class="hero2__img" data-parallax-hero><img src="../assets/hero-interior.jpg" alt="Interior da Baldram" fetchpriority="high"/></div>
+      <div class="hero2__veil"></div>
+      <div class="hero2__c">
+        <p class="hero2__over"><span data-fade>Est. 2015 — São Paulo · Club Barbershop</span></p>
+        <h1 class="hero2__h" data-words>Mais que uma barbearia, um <em>clube masculino.</em></h1>
+        <div class="hero2__foot">
+          <p data-fade>Criado para homens que valorizam cuidado, presença e uma imagem sempre alinhada.</p>
+          <span class="hero2__scroll" data-fade>Role <i></i></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- MARQUEE -->
+    <div class="mq" aria-hidden="true"><div class="mq__t" data-mq>
+      <span>Preparo</span><span>Respeito</span><span>Construção</span><span>Presença</span><span>Confiança</span><span>Padrão</span>
+    </div></div>
+
+    <!-- QUEM SOMOS — sticky scrollytelling -->
+    <section class="story" id="sobre" data-section data-index="01">
+      <div class="lab" data-fade><b>(01)</b> Quem somos</div>
+      <div class="story__grid">
+        <div class="story__media" data-story-media>
+          <div class="ph on" data-ph="0"><img loading="lazy" decoding="async" src="../assets/portrait.jpg" alt="Cliente Baldram"/></div>
+          <div class="ph" data-ph="1"><img loading="lazy" decoding="async" src="../assets/barber-hands.jpg" alt="Barbeiro em atendimento"/></div>
+          <div class="ph" data-ph="2"><img loading="lazy" decoding="async" src="../assets/hospitality.jpg" alt="Lounge Baldram"/></div>
+        </div>
+        <div class="story__beats">
+          <div class="beat" data-beat="0">
+            <span class="beat__k">Quem somos</span>
+            <h2 class="beat__h">Uma experiência completa de <em>cuidado masculino.</em></h2>
+            <p>Na Baldram você encontra mais do que serviços isolados. Criamos uma experiência pensada para homens que valorizam praticidade, cuidado e uma imagem sempre alinhada.</p>
+          </div>
+          <div class="beat" data-beat="1">
+            <span class="beat__k">O objetivo</span>
+            <h2 class="beat__h">Fácil, confortável, <em>parte da rotina.</em></h2>
+            <p>Nosso objetivo é simples: fazer com que cuidar da sua aparência seja fácil, confortável e parte da sua rotina. Padrão de qualidade em cada atendimento, ambiente confortável e clube por assinatura com benefícios exclusivos.</p>
+          </div>
+          <div class="beat" data-beat="2">
+            <span class="beat__k">A essência</span>
+            <h2 class="beat__h">A Baldram não vende estética. <em>Ela constrói presença.</em></h2>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERLÚDIO -->
+    <section class="plate" data-plate>
+      <div class="plate__img" data-parallax-plate><img loading="lazy" decoding="async" src="../assets/tools.jpg" alt="Ferramentas do barbeiro"/></div>
+      <div class="plate__veil"></div>
+      <div class="plate__t">
+        <span class="k" data-fade>O ofício</span>
+        <h3 data-fade>Técnica, precisão e <em>atenção real aos detalhes.</em></h3>
+      </div>
+    </section>
+
+    <!-- SERVIÇOS — editorial index + sticky media -->
+    <section class="si" id="servicos" data-section data-index="02">
+      <div class="si__head">
+        <span class="lab" data-fade><b>(02)</b> Serviços</span>
+        <h2 class="si__title" data-words>Tudo em <em>um só lugar.</em></h2>
+      </div>
+      <div class="si__grid">
+        <ol class="si__list">
+          <li class="si__row is-active" data-si-row data-img="../assets/portrait.jpg"><span class="si__n">01</span><div class="si__b"><h3 class="si__name">Consultoria Visagista</h3><p class="si__d">Analisamos seu perfil para indicar o visual que fortalece sua presença.</p></div></li>
+          <li class="si__row" data-si-row data-img="../assets/barber-hands.jpg"><span class="si__n">02</span><div class="si__b"><h3 class="si__name">Corte de cabelo</h3><p class="si__d">Técnica, precisão e acabamento pensado para manter seu estilo alinhado.</p></div></li>
+          <li class="si__row" data-si-row data-img="../assets/shave.jpg"><span class="si__n">03</span><div class="si__b"><h3 class="si__name">Barbear com toalha quente</h3><p class="si__d">Experiência completa para a barba, com toalha quente e acabamento detalhado.</p></div></li>
+          <li class="si__row" data-si-row data-img="../assets/products.jpg"><span class="si__n">04</span><div class="si__b"><h3 class="si__name">Selagem</h3><p class="si__d">Reduz volume, controla fios e proporciona um aspecto organizado e natural.</p></div></li>
+          <li class="si__row" data-si-row data-img="../assets/portrait-bw.jpg"><span class="si__n">05</span><div class="si__b"><h3 class="si__name">Camuflagem de cabelos brancos</h3><p class="si__d">Disfarce natural dos fios brancos, discreto e sem aparência artificial.</p></div></li>
+          <li class="si__row" data-si-row data-img="../assets/shave.jpg"><span class="si__n">06</span><div class="si__b"><h3 class="si__name">Limpeza de pele · Máscara Black</h3><p class="si__d">Remove impurezas, reduz oleosidade e dá uma aparência mais limpa e saudável.</p></div></li>
+          <li class="si__row" data-si-row data-img="../assets/portrait-bw.jpg"><span class="si__n">07</span><div class="si__b"><h3 class="si__name">Sobrancelha</h3><p class="si__d">Alinhamento e definição para valorizar o olhar sem perder a naturalidade.</p></div></li>
+          <li class="si__row" data-si-row data-img="../assets/tools.jpg"><span class="si__n">08</span><div class="si__b"><h3 class="si__name">Depilação nariz e orelha</h3><p class="si__d">Remoção rápida dos pelos para um acabamento mais limpo e cuidado.</p></div></li>
+        </ol>
+        <div class="si__media" data-si-media><img loading="lazy" decoding="async" src="../assets/portrait.jpg" alt="" /></div>
+      </div>
+      <div class="si__cta" data-fade><a class="cta cta--solid" href="#unidades" data-mag>Agendar meu horário →</a></div>
+    </section>
+
+    <!-- CLUB -->
+    <section class="club2" id="club" data-section data-index="03">
+      <div class="club2__img" data-parallax-plate><img loading="lazy" decoding="async" src="../assets/hospitality.jpg" alt="Club Baldram"/></div>
+      <div class="club2__veil"></div>
+      <div class="club2__c">
+        <p class="hero2__over" style="color:var(--nude-300)"><span data-fade>Club Barbershop</span></p>
+        <h2 class="club2__h" data-fade>Seu cuidado pessoal com mais <em>praticidade.</em></h2>
+        <p data-fade>Com o Club Barbershop você transforma autocuidado em uma rotina prática, organizada e com benefícios exclusivos.</p>
+        <div class="club2__b" data-fade>
+          <div><span class="num">✦</span><small>Benefícios exclusivos para membros</small></div>
+          <div><span class="num">✦</span><small>Mais praticidade no dia a dia</small></div>
+          <div><span class="num">✦</span><small>Economia e previsibilidade</small></div>
+          <div><span class="num">✦</span><small>Cuidados frequentes sem preocupação</small></div>
+        </div>
+        <div class="cta-wrap" data-fade><a class="cta" href="#unidades" data-mag>Conhecer o Club →</a></div>
+      </div>
+    </section>
+
+    <!-- FILOSOFIA — split spread -->
+    <section class="phil" data-section data-index="04">
+      <div class="phil__media">
+        <img loading="lazy" decoding="async" src="../assets/two-men.jpg" alt="Dois clientes no lounge da Baldram" />
+        <p class="phil__cap phil__cap--tr">Baldram é sobre pertencer a uma rotina de cuidado mais inteligente.</p>
+        <img loading="lazy" decoding="async" class="phil__wm phil__wm--img" src="../assets/logos/01.svg" alt="Baldram — Club Barbershop" />
+        <p class="phil__cap phil__cap--br">É sobre manter a imagem alinhada e estar pronto para qualquer momento da vida.</p>
+        <span class="phil__url">baldramclub.com</span>
+      </div>
+      <div class="phil__text">
+        <span class="phil__label" data-fade>Filosofia</span>
+        <p data-fade>Nascemos da ideia de base: aquilo que sustenta, estrutura e permite que algo maior seja erguido. Assim como um alicerce sólido fortalece uma construção, o cuidado pessoal fortalece a presença de um homem. Por isso, corte, barba e cuidado masculino não são apenas serviços. São parte de um ritual de preparo, autoestima e posicionamento. A Baldram existe para construir a melhor versão de cada cliente.</p>
+      </div>
+    </section>
+
+    <!-- GALERIA — horizontal scroll -->
+    <section class="gal" data-gallery aria-label="Galeria Baldram">
+      <div class="gal__head">
+        <span class="lab"><b>(—)</b> Galeria</span>
+        <h2>O universo <em>Baldram.</em></h2>
+      </div>
+      <div class="gal__track" data-gal-track>
+        <div class="gal__intro" aria-hidden="true"></div>
+        <figure class="gal__item gal__item--wide gal__item--tall"><img loading="lazy" decoding="async" src="../assets/hero-interior.jpg" alt="Interior da barbearia"/><span class="gal__num">01</span><figcaption class="gal__cap">O salão</figcaption></figure>
+        <figure class="gal__item gal__item--tall"><img loading="lazy" decoding="async" src="../assets/portrait.jpg" alt="Cliente Baldram"/><span class="gal__num">02</span><figcaption class="gal__cap">Presença</figcaption></figure>
+        <figure class="gal__item gal__item--short"><img loading="lazy" decoding="async" src="../assets/barber-hands.jpg" alt="Atendimento"/><span class="gal__num">03</span><figcaption class="gal__cap">O ofício</figcaption></figure>
+        <figure class="gal__item gal__item--wide"><img loading="lazy" decoding="async" src="../assets/lounge.jpg" alt="Lounge"/><span class="gal__num">04</span><figcaption class="gal__cap">O lounge</figcaption></figure>
+        <figure class="gal__item gal__item--tall"><img loading="lazy" decoding="async" src="../assets/portrait-bw.jpg" alt="Retrato"/><span class="gal__num">05</span><figcaption class="gal__cap">Caráter</figcaption></figure>
+        <figure class="gal__item gal__item--short"><img loading="lazy" decoding="async" src="../assets/tools.jpg" alt="Ferramentas"/><span class="gal__num">06</span><figcaption class="gal__cap">Precisão</figcaption></figure>
+        <figure class="gal__item"><img loading="lazy" decoding="async" src="../assets/shave.jpg" alt="Barbear"/><span class="gal__num">07</span><figcaption class="gal__cap">Toalha quente</figcaption></figure>
+        <figure class="gal__item gal__item--wide"><img loading="lazy" decoding="async" src="../assets/hospitality.jpg" alt="Hospitalidade"/><span class="gal__num">08</span><figcaption class="gal__cap">Hospitalidade</figcaption></figure>
+        <figure class="gal__item gal__item--short"><img loading="lazy" decoding="async" src="../assets/products.jpg" alt="Produtos"/><span class="gal__num">09</span><figcaption class="gal__cap">Autocuidado</figcaption></figure>
+        <figure class="gal__item gal__item--tall"><img loading="lazy" decoding="async" src="../assets/storefront.jpg" alt="Fachada"/><span class="gal__num">10</span><figcaption class="gal__cap">A casa</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- UNIDADES -->
+    <section class="units2" id="unidades" data-section data-index="05">
+      <div class="lab" data-fade><b>(05)</b> Unidades — duas casas, o mesmo padrão</div>
+      <div class="units2__g">
+        <article class="uc" data-mag-soft>
+          <div class="uc__img"><img loading="lazy" decoding="async" src="../assets/storefront.jpg" alt="Unidade Brooklin"/></div>
+          <div class="uc__veil"></div>
+          <div class="uc__c">
+            <span class="uc__tag">Unidade</span>
+            <h3 class="uc__n">Brooklin</h3>
+            <p class="uc__m">São Paulo · SP — atendimento com hora marcada, ambiente reservado e café à disposição.</p>
+            <div class="uc__a"><a href="#" data-mag>Agendamento →</a><a href="#" data-mag>Como chegar</a></div>
+          </div>
+        </article>
+        <article class="uc" data-mag-soft>
+          <div class="uc__img"><img loading="lazy" decoding="async" src="../assets/hero-interior.jpg" alt="Unidade São Miguel"/></div>
+          <div class="uc__veil"></div>
+          <div class="uc__c">
+            <span class="uc__tag">Unidade</span>
+            <h3 class="uc__n">São Miguel</h3>
+            <p class="uc__m">São Paulo · SP — atendimento com hora marcada, ambiente reservado e café à disposição.</p>
+            <div class="uc__a"><a href="#" data-mag>Agendamento →</a><a href="#" data-mag>Como chegar</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- DEPOIMENTOS — one at a time -->
+    <section class="tst" id="depoimentos" data-section data-index="06">
+      <div class="tst__head">
+        <span class="lab" data-fade><b>(06)</b> O que nossos clientes dizem</span>
+      </div>
+      <div class="tst__stage">
+        <blockquote class="tst__q is-on" data-tst>
+          <p>Voltei a ter uma rotina de cuidado sem precisar pensar nela. Marco, vou, e saio pronto.</p>
+          <footer><b>Rafael M.</b><span>Membro do Club · Brooklin</span></footer>
+        </blockquote>
+        <blockquote class="tst__q" data-tst>
+          <p>O padrão é o mesmo toda vez. É isso que me fez ficar — a previsibilidade do bom.</p>
+          <footer><b>Diego A.</b><span>Cliente desde 2019 · São Miguel</span></footer>
+        </blockquote>
+        <blockquote class="tst__q" data-tst>
+          <p>Não é só o corte. É a experiência inteira — chegada, café, atendimento, acabamento.</p>
+          <footer><b>Henrique S.</b><span>Membro do Club · Brooklin</span></footer>
+        </blockquote>
+      </div>
+      <div class="tst__idx"><b data-tst-index>01</b><i>/ 03</i></div>
+    </section>
+
+    <!-- BARBEIROS — editorial horizontal gallery -->
+    <section class="bgal2" id="barbeiros" data-section data-index="07" aria-label="Nossos barbeiros">
+      <div class="bgal__head">
+        <span class="lab" data-fade><b>(07)</b> Quem constrói a Baldram</span>
+        <h2 data-words>A mão por trás de <em>cada padrão.</em></h2>
+        <span class="bgal__hint" data-fade>Arraste / role →</span>
+      </div>
+      <div class="bgal2__track" data-bgal2-track>
+        <div class="bgal2__intro" aria-hidden="true"></div>
+        <article class="bg2__item"><div class="bg2__media"><img loading="lazy" decoding="async" src="../assets/barber-1.jpg" alt="Almir Laurindo"/></div><div class="bg2__cap"><span class="bg2__n">01</span><h3 class="bg2__name">Almir Laurindo</h3><span class="bg2__role">Barbeiro Sênior</span></div></article>
+        <article class="bg2__item"><div class="bg2__media"><img loading="lazy" decoding="async" src="../assets/barber-2.jpg" alt="Pedro Gracciano"/></div><div class="bg2__cap"><span class="bg2__n">02</span><h3 class="bg2__name">Pedro Gracciano</h3><span class="bg2__role">Barbeiro</span></div></article>
+        <article class="bg2__item"><div class="bg2__media"><img loading="lazy" decoding="async" src="../assets/barber-3.jpg" alt="Wagner Maciel"/></div><div class="bg2__cap"><span class="bg2__n">03</span><h3 class="bg2__name">Wagner Maciel</h3><span class="bg2__role">Visagista</span></div></article>
+        <article class="bg2__item"><div class="bg2__media"><img loading="lazy" decoding="async" src="../assets/barber-4.jpg" alt="Mateus Amorim"/></div><div class="bg2__cap"><span class="bg2__n">04</span><h3 class="bg2__name">Mateus Amorim</h3><span class="bg2__role">Barbeiro</span></div></article>
+        <article class="bg2__item"><div class="bg2__media"><img loading="lazy" decoding="async" src="../assets/barber-5.jpg" alt="Mateus Kevin"/></div><div class="bg2__cap"><span class="bg2__n">05</span><h3 class="bg2__name">Mateus Kevin</h3><span class="bg2__role">Barbeiro</span></div></article>
+        <article class="bg2__item"><div class="bg2__media"><img loading="lazy" decoding="async" src="../assets/barber-6.jpg" alt="Flávio Gracciano"/></div><div class="bg2__cap"><span class="bg2__n">06</span><h3 class="bg2__name">Flávio Gracciano</h3><span class="bg2__role">Barbeiro Sênior</span></div></article>
+      </div>
+    </section>
+
+    <!-- BALDRAM closer (cream + pinstripe) -->
+    <section class="bclose">
+      <div class="bclose__top">
+        <p data-fade>Baldram é sobre pertencer a uma rotina de cuidado mais inteligente. É sobre manter a imagem alinhada sem precisar pensar demais nisso.</p>
+        <p data-fade>É sobre estar pronto para uma reunião, um encontro, uma decisão importante ou simplesmente para viver com mais confiança.</p>
+      </div>
+      <img loading="lazy" decoding="async" class="bclose__logo" src="../assets/logos/01-bordo.svg" alt="Baldram" />
+    </section>
+
+    <!-- FINAL -->
+    <section class="fin" id="agendar" data-section data-index="08">
+      <div class="fin__img" data-parallax-hero><img loading="lazy" decoding="async" src="../assets/portrait-bw.jpg" alt=""/></div>
+      <div class="fin__veil"></div>
+      <div class="fin__c">
+        <p class="fin__k" data-fade>Uma boa imagem transmite cuidado, confiança e presença</p>
+        <h2 class="fin__h" data-words>Escolha a <em>Baldram.</em></h2>
+        <div class="fin__a" data-fade>
+          <a class="cta cta--solid" href="#unidades" data-mag>Agendar São Miguel →</a>
+          <a class="cta" href="#unidades" data-mag>Agendar Brooklin →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="ft">
+      <div class="ft__t">
+        <div><img loading="lazy" decoding="async" class="ft__logo" src="../assets/logos/01.svg" alt="Baldram" /><p class="ft__tag">A base para uma imagem pessoal sólida.</p></div>
+        <div class="ft__col"><h4>Navegação</h4><a href="#sobre">Quem somos</a><a href="#servicos">Serviços</a><a href="#club">Club</a><a href="#barbeiros">Barbeiros</a></div>
+        <div class="ft__col"><h4>Unidades</h4><a href="#unidades">Brooklin · SP</a><a href="#unidades">São Miguel · SP</a><a href="#agendar">Agendar</a><a href="#">Instagram</a></div>
+      </div>
+      <div class="ft__b"><span>Baldram Club Barbershop — Est. 2015</span><span>Clássico na essência, atual na atitude.</span></div>
+    </footer>
+
+  </main>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

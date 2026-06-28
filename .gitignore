@@ -1,0 +1,13 @@
+# OS / tooling
+.DS_Store
+node_modules/
+.vercel/
+scratchpad/
+
+# Large raw intermediates not used by the site
+*-raw.mp4
+*-raw.glb
+*.mp4
+assets/*.png
+assets/figma/
+assets/tesoura-seq/

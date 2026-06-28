@@ -1,0 +1,69 @@
+/* ============================================================
+   BALDRAM — Design Tokens
+   "A base para uma imagem pessoal sólida"
+   ============================================================ */
+
+:root {
+  /* ---- Brand colors (oficiais) ---- */
+  --green-900:   #111E1A;   /* verde-petróleo — fundo principal   */
+  --green-800:   #16271F;   /* verde escuro intermediário          */
+  --green-700:   #1C2F2B;   /* verde escuro                        */
+  --bordo-900:   #340917;   /* bordô profundo                      */
+  --bordo-800:   #491025;   /* bordô                               */
+  --brown-900:   #3B1B0A;   /* marrom escuro                       */
+  --terra-500:   #A5704C;   /* terracota — accent quente           */
+  --terra-400:   #B98661;   /* terracota clara (hover)             */
+  --nude-300:    #D3BAA3;   /* nude / bege                         */
+  --cream-100:   #F4EEE3;   /* creme / off-white                   */
+
+  /* ---- Semantic ---- */
+  --bg:            var(--green-900);
+  --bg-alt:        var(--green-700);
+  --bg-bordo:      var(--bordo-800);
+  --bg-cream:      var(--cream-100);
+  --ink:           var(--cream-100);   /* texto sobre escuro  */
+  --ink-dark:      var(--green-900);   /* texto sobre claro   */
+  --accent:        var(--terra-500);
+  --muted:         rgba(244, 238, 227, 0.56);
+  --muted-dark:    rgba(17, 30, 26, 0.56);
+  --hairline:      rgba(244, 238, 227, 0.16);
+  --hairline-dark: rgba(17, 30, 26, 0.14);
+
+  /* ---- Typography ---- */
+  --font-display: 'Instrument Serif', 'Times New Roman', serif;
+  --font-body:    'Roboto Serif', Georgia, serif;
+
+  /* Fluid type scale */
+  --text-xs:      clamp(0.72rem, 0.68rem + 0.2vw, 0.8rem);
+  --text-sm:      clamp(0.82rem, 0.78rem + 0.25vw, 0.95rem);
+  --text-base:    clamp(1rem, 0.95rem + 0.3vw, 1.15rem);
+  --text-lg:      clamp(1.2rem, 1.05rem + 0.7vw, 1.6rem);
+  --text-xl:      clamp(1.7rem, 1.3rem + 1.8vw, 2.8rem);
+  --text-2xl:     clamp(2.4rem, 1.6rem + 3.6vw, 5rem);
+  --text-display: clamp(3.2rem, 1.4rem + 8vw, 9.5rem);
+  --text-mega:    clamp(4.5rem, 2rem + 12vw, 16rem);
+
+  /* Tracking */
+  --track-tight:  -0.02em;
+  --track-wide:   0.22em;
+  --track-wider:  0.34em;
+
+  /* ---- Spacing ---- */
+  --space-2xs: 0.5rem;
+  --space-xs:  0.75rem;
+  --space-sm:  1rem;
+  --space-md:  1.75rem;
+  --space-lg:  3rem;
+  --space-xl:  5rem;
+  --space-2xl: clamp(5rem, 10vw, 11rem);
+
+  /* ---- Easing ---- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out:   cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-spring:   cubic-bezier(0.34, 1.4, 0.64, 1);
+
+  /* ---- Layout ---- */
+  --gutter:    clamp(1.25rem, 5vw, 4.5rem);
+  --max-width: 84rem;
+  --radius:    2px;
+}
