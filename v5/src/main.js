@@ -265,7 +265,7 @@ function testimonialsStack() {
   cards.forEach((card, i) => {
     if (i === 0) return;
     tl.to(card, { yPercent: 0, ease: 'none' }, i - 1);
-    tl.to(cards[i - 1], { scale: 0.93, filter: 'brightness(0.88)', ease: 'none' }, i - 1);
+    tl.to(cards[i - 1], { autoAlpha: 0, scale: 0.96, ease: 'none' }, i - 1); // previous fades out → one testimonial at a time
   });
 }
 

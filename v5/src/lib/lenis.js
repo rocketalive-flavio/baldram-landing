@@ -11,7 +11,7 @@ export function initLenis() {
   const mobile = window.innerWidth <= 1000;
 
   lenis = new Lenis({
-    duration: mobile ? 0.8 : 1.2,
+    duration: mobile ? 0.7 : 0.85,
     easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),   // expo-out
     smoothWheel: true,
     smoothTouch: mobile,
