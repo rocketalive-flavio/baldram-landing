@@ -432,8 +432,8 @@ main > *, .ft { position:relative; z-index:2; }
 .svc__d { color:rgba(244,238,227,.62); max-width:32ch; margin-top:.5rem; }
 .svc__rot { position:sticky; top:0; height:100svh; display:grid; place-items:center; pointer-events:none; }
 .svc__rot img { width:100%; max-width:440px; aspect-ratio:1; object-fit:contain; filter:drop-shadow(0 30px 60px rgba(0,0,0,.45)); }
-.svc__media { display:flex; flex-direction:column; }
-.svc__fig { height:32vh; margin-bottom:8vh; overflow:hidden; opacity:.62; transition:opacity .5s var(--ease), transform .5s var(--ease); box-shadow:0 26px 64px -28px rgba(0,0,0,.75); outline:1px solid rgba(244,238,227,.09); outline-offset:-1px; }
+.svc__media { display:grid; grid-auto-rows:40vh; }
+.svc__fig { height:32vh; align-self:center; overflow:hidden; opacity:.62; transition:opacity .5s var(--ease), transform .5s var(--ease); box-shadow:0 26px 64px -28px rgba(0,0,0,.75); outline:1px solid rgba(244,238,227,.09); outline-offset:-1px; }
 .svc__fig.is-active { opacity:1; }
 .svc__fig img { width:100%; height:100%; object-fit:cover; }
 .svc__cta { margin-top:clamp(2.5rem,6vh,4rem); }
