@@ -40,4 +40,10 @@ export function servicesIndex() {
   if (fine) rows.forEach((r, i) => r.addEventListener('mouseenter', () => activate(i)));
   // active service = the band crossing the exact viewport centre (where the scissors sits)
   rows.forEach((r, i) => ScrollTrigger.create({ trigger: r, start: 'top 50%', end: 'bottom 50%', onToggle: (s) => { if (s.isActive) activate(i); } }));
+
+  // fade the fixed scissors-canvas overlay in/out with the section (so it's present from
+  // the first service to the last, always centred)
+  const overlay = $('.svc__canvas', sec);
+  if (overlay) ScrollTrigger.create({ trigger: sec, start: 'top 60%', end: 'bottom 40%',
+    onToggle: (s) => overlay.classList.toggle('is-on', s.isActive) });
 }

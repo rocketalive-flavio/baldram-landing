@@ -530,5 +530,12 @@
 
 @media (prefers-reduced-motion: reduce){ .tst2__card{ transition:opacity .2s linear; transform:none; } }
 
-/* Serviços — pin the 3D canvas box to its sticky column (stops the WebGL canvas ballooning / scissors "descending") */
-.svc__canvas { position:absolute; inset:0; }
+/* Scissors CANVAS as a fixed centred overlay so it stays at viewport centre for every
+   service (first → last). .svc__rot stays IN the grid (reserves the empty middle column
+   so the media photos keep their right column); only the canvas floats fixed. The fixed
+   explicit size also kills the WebGL canvas ballooning. */
+.svc__rot { overflow:visible; }
+.svc__canvas { position:fixed; top:0; left:50%; transform:translateX(-50%);
+  width:clamp(200px,24vw,360px); height:100svh; opacity:0; transition:opacity .5s var(--ease); z-index:2; pointer-events:none; }
+.svc__canvas.is-on { opacity:1; }
+@media (max-width:900px){ .svc__canvas { display:none; } }
