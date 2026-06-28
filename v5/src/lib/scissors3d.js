@@ -77,7 +77,7 @@ export function initScissors3D(container) {
     if (!modelMesh) return;
     const fitH = 2 * Math.tan((camera.fov * Math.PI) / 180 / 2) * camera.position.z;
     const fitW = fitH * camera.aspect;
-    const target = Math.min(fitW, fitH) * 0.9; // diameter that always fits the frame
+    const target = Math.min(fitW, fitH) * 1.04; // ~15% larger; bounding sphere is conservative so the thin scissors still stays in frame
     modelMesh.scale.setScalar(target / (modelRadius * 2));
   }
 

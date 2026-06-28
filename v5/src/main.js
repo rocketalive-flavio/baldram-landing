@@ -109,7 +109,8 @@ function servicesIndex() {
   };
   activate(0);
   if (fine) rows.forEach((r, i) => r.addEventListener('mouseenter', () => activate(i)));
-  rows.forEach((r, i) => ScrollTrigger.create({ trigger: r, start: 'top 55%', end: 'bottom 55%', onToggle: (s) => { if (s.isActive) activate(i); } }));
+  // active service = the band crossing the exact viewport centre (where the scissors sits)
+  rows.forEach((r, i) => ScrollTrigger.create({ trigger: r, start: 'top 50%', end: 'bottom 50%', onToggle: (s) => { if (s.isActive) activate(i); } }));
 
   // 3D scissors (WebGL GLB), rotates on scroll through the section
   if (reduced || !fine) return;
