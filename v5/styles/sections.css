@@ -529,3 +529,6 @@
 .tst2__dot:hover::before { background:rgba(244,238,227,.7); }
 
 @media (prefers-reduced-motion: reduce){ .tst2__card{ transition:opacity .2s linear; transform:none; } }
+
+/* Serviços — pin the 3D canvas box to its sticky column (stops the WebGL canvas ballooning / scissors "descending") */
+.svc__canvas { position:absolute; inset:0; }

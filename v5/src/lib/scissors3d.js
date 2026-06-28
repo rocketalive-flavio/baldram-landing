@@ -85,7 +85,7 @@ export function initScissors3D(container) {
   function resize() {
     const w = container.clientWidth || 1;
     const h = container.clientHeight || 1;
-    renderer.setSize(w, h);
+    renderer.setSize(w, h, false); // updateStyle=false → CSS (100%) owns display size; prevents the buffer↔layout feedback that ballooned the canvas
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     fitModel();
