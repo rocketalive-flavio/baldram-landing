@@ -132,7 +132,7 @@ export function initScissors3D(container) {
 
       model.add(mesh);
       fitModel();
-      setProgress(0.46); // paint once at a flattering fixed diagonal — then it never moves
+      setProgress(0); // first paint at service 0's angle; the active service drives the rest
     },
     undefined,
     (err) => console.error('[scissors3d] failed to load model:', err)
