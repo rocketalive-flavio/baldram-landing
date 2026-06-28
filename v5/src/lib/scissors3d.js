@@ -97,7 +97,7 @@ export function initScissors3D(container) {
 
   // ---- Scroll driver: 0..1 -> two full turns on Y --------------------------
   function setProgress(p) {
-    model.rotation.y = 0.5 + p * Math.PI * 4;
+    model.rotation.y = 0.5 + p * Math.PI * 2; // one gentle turn across the whole section
     render();
   }
 

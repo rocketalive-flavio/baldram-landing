@@ -118,7 +118,7 @@ function servicesIndex() {
   const s3d = initScissors3D(container);
   if (s3d) {
     ScrollTrigger.create({
-      trigger: sec, start: 'top top', end: 'bottom bottom', scrub: 0.4, invalidateOnRefresh: true,
+      trigger: sec, start: 'top top', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true,
       onUpdate: (self) => s3d.setProgress(self.progress),
     });
   }
