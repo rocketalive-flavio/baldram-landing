@@ -98,7 +98,7 @@ export function initScissors3D(container) {
 
   // ---- Scroll driver: 0..1 -> two full turns on Y --------------------------
   function setProgress(p) {
-    model.rotation.y = -0.5 + p * 1.0; // gentle scroll sway (~±29°) — reveals the 3D form without tumbling/"falling"
+    model.rotation.y = -0.9 + p * 1.9; // p maps to one of the service angles (~109° total); driven by deliberate per-service tweens, not scroll-scrub
     render();
   }
 
