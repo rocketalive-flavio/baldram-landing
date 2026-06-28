@@ -101,30 +101,19 @@ function servicesIndex() {
   if (!rows.length) return;
   let active = -1;
   const TONES = ['#16241e', '#241712', '#0f1714', '#1d1a13', '#20101a', '#13201b', '#241712', '#1d1a13'];
-  // 3D scissors — set up first so `activate` can drive it.
-  // KEY: the scissors is NOT scroll-scrubbed (that drifted on the smooth-scroll inertia).
-  // It sits perfectly still and only animates to a new angle when the active service
-  // changes (i.e. a deliberate move triggered by scrolling to the next service).
-  let s3d = null;
+  // 3D scissors — a STILL hero object. It paints once at a fixed resting angle and
+  // never reacts to scroll: with smooth-scroll (Lenis) inertia, anything tied to the
+  // scroll keeps drifting after you release. So it just sits there, period.
   if (!reduced && fine) {
     const container = $('[data-svc-3d]', sec);
-    if (container) s3d = initScissors3D(container);
+    if (container) initScissors3D(container);
   }
-  const N = rows.length;
-  const prog = { v: 0 };
-  const scissorsTo = (i) => {
-    if (!s3d) return;
-    const target = N > 1 ? i / (N - 1) : 0;
-    gsap.to(prog, { v: target, duration: 0.7, ease: 'power3.out', overwrite: true,
-      onUpdate: () => s3d.setProgress(prog.v) });
-  };
 
   const activate = (i) => {
     if (i === active) return; active = i;
     rows.forEach((r, j) => r.classList.toggle('is-active', j === i));
     figs.forEach((f, j) => f.classList.toggle('is-active', j === i));
     sec.style.backgroundColor = TONES[i] || TONES[0];
-    scissorsTo(i);
   };
   activate(0);
   if (fine) rows.forEach((r, i) => r.addEventListener('mouseenter', () => activate(i)));

@@ -98,7 +98,7 @@ export function initScissors3D(container) {
 
   // ---- Scroll driver: 0..1 -> two full turns on Y --------------------------
   function setProgress(p) {
-    model.rotation.y = -0.9 + p * 1.9; // p maps to one of the service angles (~109° total); driven by deliberate per-service tweens, not scroll-scrub
+    model.rotation.y = -0.9 + p * 1.9;
     render();
   }
 
@@ -132,7 +132,7 @@ export function initScissors3D(container) {
 
       model.add(mesh);
       fitModel();
-      setProgress(0); // first paint at the resting angle
+      setProgress(0.46); // paint once at a flattering fixed diagonal — then it never moves
     },
     undefined,
     (err) => console.error('[scissors3d] failed to load model:', err)
