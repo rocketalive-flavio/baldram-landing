@@ -539,3 +539,17 @@ main > *, .ft { position:relative; z-index:2; }
 .un__n { margin:0; }
 .un__plate { aspect-ratio:3/2; }
 .un__g { max-width:1440px; margin-left:auto; margin-right:auto; }
+
+/* Depoimentos — robust crossfade (one quote at a time) + dot nav */
+.tst2__card { opacity:0; transform:translateY(24px); pointer-events:none;
+  transition:opacity .85s cubic-bezier(.16,1,.3,1), transform .85s cubic-bezier(.16,1,.3,1); }
+.tst2__card.is-on { opacity:1; transform:translateY(0); pointer-events:auto; }
+.tst2__nav { position:absolute; left:0; right:0; bottom:clamp(1.6rem,5vh,3.4rem); z-index:4;
+  display:flex; gap:.4rem; justify-content:center; }
+.tst2__dot { width:34px; height:34px; display:grid; place-items:center; border:0;
+  background:transparent; cursor:pointer; padding:0; }
+.tst2__dot::before { content:""; width:7px; height:7px; border-radius:50%;
+  background:rgba(244,238,227,.38); transition:background .3s, transform .3s; }
+.tst2__dot.is-on::before { background:var(--accent); transform:scale(1.45); }
+.tst2__dot:hover::before { background:rgba(244,238,227,.7); }
+@media (prefers-reduced-motion: reduce){ .tst2__card{ transition:opacity .2s linear; transform:none; } }

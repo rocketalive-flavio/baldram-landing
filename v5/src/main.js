@@ -252,27 +252,46 @@ function heroSequence() {
   });
 }
 
-/* ---------- Depoimentos — pinned centered card-stack ---------- */
+/* ---------- Depoimentos — one quote at a time, crossfade + auto-rotate ---------- */
+// Robust by design: no pin, no scrubbed timeline. The section is a single viewport
+// with the salão photo fixed behind, and exactly one testimonial visible — it cross-
+// fades on a timer and on dot click. Nothing here can desync on fast scroll.
 function testimonialsStack() {
   const sec = $('[data-tst-stack]'); if (!sec) return;
   const cards = $$('.tst2__card', sec);
-  if (cards.length < 2) return;
-  if (reduced || !fine) return;   // touch/reduced: cards just flow centered
-  // ---- smooth entrance (bg settles with a zoom, first card rises, labels fade) ----
+  if (cards.length < 2) { cards[0]?.classList.add('is-on'); return; }
+
+  // subtle background settle as the section enters (skipped for reduced-motion)
   const bg = $('.tst2__bg', sec);
-  const meta = $('.tst2__meta', sec);
-  if (bg) gsap.fromTo(bg, { scale: 1.18 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'top top', scrub: true } });
-  if (meta) gsap.fromTo(meta, { autoAlpha: 0 }, { autoAlpha: 1, ease: 'none', scrollTrigger: { trigger: sec, start: 'top 82%', end: 'top 45%', scrub: true } });
-  gsap.fromTo(cards[0], { autoAlpha: 0, yPercent: 18 }, { autoAlpha: 1, yPercent: 0, ease: 'power2.out', scrollTrigger: { trigger: sec, start: 'top 80%', end: 'top 35%', scrub: 0.6 } });
-  gsap.set(cards.slice(1), { yPercent: 120 });
-  const tl = gsap.timeline({
-    scrollTrigger: { trigger: sec, start: 'top top', end: '+=' + (cards.length * 85) + '%', pin: true, scrub: 0.5, anticipatePin: 1, invalidateOnRefresh: true },
+  if (bg && !reduced) gsap.fromTo(bg, { scale: 1.1 }, { scale: 1, ease: 'none',
+    scrollTrigger: { trigger: sec, start: 'top bottom', end: 'top top', scrub: true } });
+
+  // build dots
+  const nav = $('[data-tst-nav]', sec);
+  const dots = cards.map((_, i) => {
+    const b = document.createElement('button');
+    b.className = 'tst2__dot'; b.type = 'button';
+    b.setAttribute('aria-label', 'Depoimento ' + (i + 1));
+    nav && nav.appendChild(b);
+    return b;
   });
-  cards.forEach((card, i) => {
-    if (i === 0) return;
-    tl.to(card, { yPercent: 0, ease: 'none' }, i - 1);
-    tl.to(cards[i - 1], { autoAlpha: 0, scale: 0.96, ease: 'none' }, i - 1); // previous fades out → one testimonial at a time
-  });
+
+  let cur = -1, timer = null;
+  const DURATION = 5200;
+  const show = (i) => {
+    cur = (i + cards.length) % cards.length;
+    cards.forEach((c, j) => c.classList.toggle('is-on', j === cur));
+    dots.forEach((d, j) => d.classList.toggle('is-on', j === cur));
+  };
+  const stop = () => { if (timer) { clearInterval(timer); timer = null; } };
+  const start = () => { if (reduced) return; stop(); timer = setInterval(() => show(cur + 1), DURATION); };
+
+  dots.forEach((d, i) => d.addEventListener('click', () => { show(i); start(); }));
+  show(0);
+
+  // only auto-rotate while the section is on screen
+  ScrollTrigger.create({ trigger: sec, start: 'top bottom', end: 'bottom top',
+    onToggle: (s) => (s.isActive ? start() : stop()) });
 }
 
 /* ---------- Header — transparent at top, bg appears on scroll ---------- */
