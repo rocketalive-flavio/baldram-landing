@@ -6,7 +6,7 @@ import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/
 import { DRACOLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/DRACOLoader.js/+esm';
 import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/environments/RoomEnvironment.js/+esm';
 
-const MODEL_URL = '/assets/3d/tesoura2.glb';
+const MODEL_URL = '/assets/3d/tesoura3.glb';
 const DRACO_PATH = 'https://www.gstatic.com/draco/versioned/decoders/1.5.7/';
 
 /**
@@ -116,9 +116,11 @@ export function initScissors3D(container) {
       mesh.position.sub(center); // origin at model centre
 
       const maxDim = Math.max(size.x, size.y, size.z) || 1;
-      // Fit ~80% of the visible height at the model's depth (z=0).
+      // Fit the NARROW viewport axis (width, since the canvas is portrait) so the
+      // scissors never clips against the canvas edges while it spins.
       const fitH = 2 * Math.tan((camera.fov * Math.PI) / 180 / 2) * camera.position.z;
-      const target = fitH * 0.5;
+      const fitW = fitH * camera.aspect;
+      const target = Math.min(fitW, fitH) * 0.82;
       mesh.scale.setScalar(target / maxDim);
 
       model.add(mesh);

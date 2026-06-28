@@ -496,3 +496,7 @@ main > *, .ft { position:relative; z-index:2; }
 .svc { transition: background-color .7s var(--ease); }
 .svc__fig img { transition: transform .7s var(--ease), opacity .5s var(--ease); }
 .svc__fig.is-active img { transform: scale(1.06); }
+
+/* Serviços — continuous full-width separator lines (across list · scissors · media) */
+.svc__row { border-top:none !important; }
+.svc__stage { background-image:repeating-linear-gradient(to bottom, rgba(244,238,227,.14) 0, rgba(244,238,227,.14) 1px, transparent 1px, transparent 40vh); }
