@@ -531,3 +531,6 @@ main > *, .ft { position:relative; z-index:2; }
 .end__h em { font-style:italic; color:var(--accent); }
 .end__p { color:rgba(244,238,227,.76); max-width:48ch; margin:0 auto 2.2rem; }
 .end__a { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+
+/* Unidades — cards size to content (no empty stretch below) */
+.un__g { align-items:start; }
