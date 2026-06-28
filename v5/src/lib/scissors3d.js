@@ -123,11 +123,10 @@ export function initScissors3D(container) {
 
       model.add(mesh);
       loaded = true;
-      window.__s3d = { size: size.toArray().map((n) => +n.toFixed(2)), maxDim: +maxDim.toFixed(3), scale: +mesh.scale.x.toFixed(4), fitH: +fitH.toFixed(2) };
       render(); // first paint once ready
     },
-    (p) => { window.__s3dProg = p && p.total ? Math.round((p.loaded / p.total) * 100) : (p ? p.loaded : 0); },
-    (err) => { window.__s3dErr = (err && (err.message || err.type)) ? (err.message || err.type) : String(err); console.error('[scissors3d] failed to load model:', err); }
+    undefined,
+    (err) => console.error('[scissors3d] failed to load model:', err)
   );
 
   // ---- Auto-resize -> re-render --------------------------------------------
