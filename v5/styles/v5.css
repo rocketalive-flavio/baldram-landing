@@ -232,7 +232,7 @@ main > *, .ft { position:relative; z-index:2; }
 .ft { border-top:1px solid var(--ink); padding:clamp(3rem,6vw,5rem) var(--gx) 2rem; }
 .ft__wm { font-family:var(--font-display); text-transform:uppercase; font-size:clamp(3rem,12vw,11rem); line-height:.85; letter-spacing:.01em; }
 .ft__cols { display:grid; gap:2rem; margin:clamp(2rem,5vw,4rem) 0; }
-@media (min-width:760px){ .ft__cols{ grid-template-columns:repeat(3,1fr); } }
+@media (min-width:760px){ .ft__cols{ grid-template-columns:repeat(4,1fr); } }
 .ft__col { display:flex; flex-direction:column; gap:.55rem; align-items:flex-start; }
 .ft__col .mono { color:var(--ink-1); margin-bottom:.4rem; }
 .ft__col a:hover { color:var(--accent); }
