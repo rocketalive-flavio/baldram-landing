@@ -519,3 +519,15 @@ main > *, .ft { position:relative; z-index:2; }
 .un__link--ghost { border-bottom-color:rgba(22,36,30,.25); color:rgba(22,36,30,.7); }
 .un__link--ghost:hover { color:var(--ink); border-bottom-color:var(--ink); }
 @media (max-width:760px){ .un__g{ grid-template-columns:1fr; gap:3rem; } }
+
+/* ── Final CTA — immersive closing moment ── */
+.end { position:relative; min-height:86svh; display:grid; place-items:center; overflow:hidden; text-align:center; color:var(--paper-0); padding:clamp(4rem,12vh,9rem) var(--gx); }
+.end__bg { position:absolute; inset:0; z-index:0; }
+.end__bg img { width:100%; height:100%; object-fit:cover; }
+.end__bg::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(28,12,18,.72), rgba(18,7,12,.88)); }
+.end__c { position:relative; z-index:2; max-width:64ch; }
+.end__k { color:var(--accent); }
+.end__h { font-family:var(--font-display); font-weight:400; color:var(--paper-0); font-size:clamp(2.6rem,1rem + 6vw,7rem); line-height:1; margin:1.1rem 0; }
+.end__h em { font-style:italic; color:var(--accent); }
+.end__p { color:rgba(244,238,227,.76); max-width:48ch; margin:0 auto 2.2rem; }
+.end__a { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
