@@ -117,10 +117,16 @@ function servicesIndex() {
   const container = $('[data-svc-3d]', sec); if (!container) return;
   const s3d = initScissors3D(container);
   if (s3d) {
-    ScrollTrigger.create({
+    const st = ScrollTrigger.create({
       trigger: sec, start: 'top top', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true,
-      onUpdate: (self) => s3d.setProgress(self.progress),
+      onUpdate: (self) => {
+        // Freeze rotation the instant the scroll settles, so the scissors never keeps
+        // "drifting on its own" through the smooth-scroll (Lenis) inertia tail.
+        if (Math.abs(self.getVelocity()) < 40) return;
+        s3d.setProgress(self.progress);
+      },
     });
+    s3d.setProgress(st.progress); // correct resting angle for the current scroll position on load
   }
 }
 
