@@ -1,10 +1,9 @@
 // src/lib/scissors3d.js — Scroll-driven polished-steel barber scissors (WebGL)
 // Vanilla ESM, no bundler. Every import is a full CDN URL (jsdelivr +esm).
-// Transparent renderer so the dark-green Services section shows through.
+// Transparent renderer so the dark Services section shows through.
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/+esm';
 import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js/+esm';
 import { DRACOLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/DRACOLoader.js/+esm';
-import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/environments/RoomEnvironment.js/+esm';
 
 const MODEL_URL = '/assets/3d/tesoura3.glb';
 const DRACO_PATH = 'https://www.gstatic.com/draco/versioned/decoders/1.5.7/';
@@ -14,7 +13,6 @@ const DRACO_PATH = 'https://www.gstatic.com/draco/versioned/decoders/1.5.7/';
  * @returns {{ setProgress(p:number):void, resize():void, dispose():void } | null}
  */
 export function initScissors3D(container) {
-  // ---- Guards: bail cleanly if WebGL is missing or motion is reduced -------
   if (!container) return null;
   if (typeof window === 'undefined' || !window.WebGLRenderingContext) return null;
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
@@ -22,64 +20,84 @@ export function initScissors3D(container) {
   // ---- Renderer (transparent, premium tone mapping) ------------------------
   const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
   renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
-  renderer.setClearAlpha(0); // fully transparent — no background box
+  renderer.setClearAlpha(0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.3;
+  renderer.toneMappingExposure = 1.05;
   renderer.domElement.style.display = 'block';
   container.appendChild(renderer.domElement);
 
-  // ---- Scene + camera ------------------------------------------------------
-  const scene = new THREE.Scene(); // no background — stays transparent
+  const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
   camera.position.set(0, 0, 5);
 
-  // ---- Environment map: essential for readable polished steel --------------
+  // ---- Studio environment: bright softboxes on a dark backdrop. ------------
+  // This contrast is what makes polished steel read as metal (bright streaks
+  // reflected against dark), instead of a flat white/plastic look.
   const pmrem = new THREE.PMREMGenerator(renderer);
-  const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  const envScene = new THREE.Scene();
+  envScene.background = new THREE.Color(0x0c0e0d);
+  {
+    const pg = new THREE.PlaneGeometry(1, 1);
+    const soft = (x, y, z, sx, sy, intensity) => {
+      const mat = new THREE.MeshBasicMaterial({ color: new THREE.Color(intensity, intensity, intensity) });
+      const m = new THREE.Mesh(pg, mat);
+      m.position.set(x, y, z);
+      m.scale.set(sx, sy, 1);
+      m.lookAt(0, 0, 0);
+      envScene.add(m);
+    };
+    soft(0.6, 2.6, 1.6, 5.5, 2.2, 7);    // big top softbox (key reflection)
+    soft(-2.6, 0.4, 1.2, 1.7, 4.2, 3.2); // tall left strip
+    soft(2.6, -0.6, 1.0, 1.3, 3.2, 2.0); // right fill strip
+    soft(0, -2.2, -1.4, 4.5, 2.2, 1.4);  // low back glow
+  }
+  const envTex = pmrem.fromScene(envScene, 0.012).texture;
   scene.environment = envTex;
 
-  // ---- Lighting: warm key + soft fill + cool rim + subtle ambient ----------
-  const key = new THREE.DirectionalLight(0xffffff, 4.2);
+  // ---- Subtle direct light just for form (env drives the reflections) ------
+  const key = new THREE.DirectionalLight(0xffffff, 1.1);
   key.position.set(2.5, 3.5, 3);
   scene.add(key);
-
-  const fill = new THREE.DirectionalLight(0xffffff, 1.8);
-  fill.position.set(-3, -1, 2);
-  scene.add(fill);
-
-  const rim = new THREE.DirectionalLight(0xfff4e8, 3.2);
+  const rim = new THREE.DirectionalLight(0xfff2e2, 1.0);
   rim.position.set(-2, 2, -4);
   scene.add(rim);
-
-  scene.add(new THREE.AmbientLight(0xffffff, 0.35));
+  scene.add(new THREE.AmbientLight(0xffffff, 0.12));
 
   // ---- Group holds the recentred model so rotation is around its centre ----
   const model = new THREE.Group();
-  model.rotation.x = -0.18;
-  model.rotation.y = 0.6; // flattering 3/4 angle at rest
+  model.rotation.x = -0.16; // gentle flattering tilt
   scene.add(model);
 
-  let loaded = false;
+  let modelMesh = null;
+  let modelRadius = 1;
 
-  // ---- Sizing --------------------------------------------------------------
+  // ---- Fit by BOUNDING SPHERE so the scissors never clips at any spin ------
+  function fitModel() {
+    if (!modelMesh) return;
+    const fitH = 2 * Math.tan((camera.fov * Math.PI) / 180 / 2) * camera.position.z;
+    const fitW = fitH * camera.aspect;
+    const target = Math.min(fitW, fitH) * 0.9; // diameter that always fits the frame
+    modelMesh.scale.setScalar(target / (modelRadius * 2));
+  }
+
   function resize() {
     const w = container.clientWidth || 1;
     const h = container.clientHeight || 1;
     renderer.setSize(w, h);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    fitModel();
     render();
   }
 
-  // ---- Render-on-demand (no permanent rAF loop) ----------------------------
   function render() {
     renderer.render(scene, camera);
   }
 
   // ---- Scroll driver: 0..1 -> two full turns on Y --------------------------
   function setProgress(p) {
-    model.rotation.y = 0.6 + p * Math.PI * 4; // base angle + 2 full turns
+    model.rotation.y = 0.5 + p * Math.PI * 4;
     render();
   }
 
@@ -93,45 +111,33 @@ export function initScissors3D(container) {
     MODEL_URL,
     (gltf) => {
       const mesh = gltf.scene;
-
-      // Polished-steel look: image-to-3D materials are usually dull.
       mesh.traverse((o) => {
         if (o.isMesh && o.material) {
           const m = o.material;
-          m.map = null;            // drop the baked teal texture from image-to-3D
-          m.metalness = 0.9;
-          m.roughness = 0.34;      // brushed steel — reads real, not CGI mirror
-          m.envMapIntensity = 1.8;
-          if (m.color) m.color.setRGB(0.88, 0.89, 0.91); // neutral steel
+          m.map = null;          // drop baked image-to-3D texture (can be tinted)
+          m.metalness = 1.0;
+          m.roughness = 0.13;    // sharp polished steel
+          m.envMapIntensity = 1.15;
+          if (m.color) m.color.setRGB(0.95, 0.96, 0.97);
           m.needsUpdate = true;
         }
       });
 
-      // Recentre to origin and normalise scale so it fills ~80% of height.
-      const box = new THREE.Box3().setFromObject(mesh);
-      const size = new THREE.Vector3();
-      const center = new THREE.Vector3();
-      box.getSize(size);
-      box.getCenter(center);
-      mesh.position.sub(center); // origin at model centre
-
-      const maxDim = Math.max(size.x, size.y, size.z) || 1;
-      // Fit the NARROW viewport axis (width, since the canvas is portrait) so the
-      // scissors never clips against the canvas edges while it spins.
-      const fitH = 2 * Math.tan((camera.fov * Math.PI) / 180 / 2) * camera.position.z;
-      const fitW = fitH * camera.aspect;
-      const target = Math.min(fitW, fitH) * 0.82;
-      mesh.scale.setScalar(target / maxDim);
+      // Centre on the BOUNDING SPHERE centre → rotation is perfectly stable.
+      const sphere = new THREE.Box3().setFromObject(mesh).getBoundingSphere(new THREE.Sphere());
+      mesh.position.sub(sphere.center);
+      modelMesh = mesh;
+      modelRadius = sphere.radius || 1;
 
       model.add(mesh);
-      loaded = true;
-      render(); // first paint once ready
+      fitModel();
+      setProgress(0); // first paint at the resting angle
     },
     undefined,
     (err) => console.error('[scissors3d] failed to load model:', err)
   );
 
-  // ---- Auto-resize -> re-render --------------------------------------------
+  // ---- Auto-resize ---------------------------------------------------------
   let ro = null;
   if (window.ResizeObserver) {
     ro = new ResizeObserver(() => resize());
@@ -139,7 +145,6 @@ export function initScissors3D(container) {
   }
   resize();
 
-  // ---- Teardown ------------------------------------------------------------
   function dispose() {
     if (ro) ro.disconnect();
     model.traverse((o) => {
