@@ -41,9 +41,17 @@ export function servicesIndex() {
   // active service = the band crossing the exact viewport centre (where the scissors sits)
   rows.forEach((r, i) => ScrollTrigger.create({ trigger: r, start: 'top 50%', end: 'bottom 50%', onToggle: (s) => { if (s.isActive) activate(i); } }));
 
-  // fade the fixed scissors-canvas overlay in/out with the section (so it's present from
-  // the first service to the last, always centred)
+  // fade the fixed scissors-canvas overlay in/out with the section (present from the
+  // first service to the last, always centred) — and SPIN IT IN on entrance so it's
+  // already rotating the moment the section appears.
   const overlay = $('.svc__canvas', sec);
   if (overlay) ScrollTrigger.create({ trigger: sec, start: 'top 60%', end: 'bottom 40%',
-    onToggle: (s) => overlay.classList.toggle('is-on', s.isActive) });
+    onToggle: (s) => {
+      overlay.classList.toggle('is-on', s.isActive);
+      if (s.isActive && s3d) {
+        const t = N > 1 ? active / (N - 1) : 0;
+        gsap.fromTo(prog, { v: t - 1.3 }, { v: t, duration: 1.15, ease: 'power3.out',
+          overwrite: true, onUpdate: () => s3d.setProgress(prog.v) }); // ~140° spin into place
+      }
+    } });
 }
