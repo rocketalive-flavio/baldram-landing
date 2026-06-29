@@ -553,3 +553,26 @@
   opacity:0; transform:translateX(-.45em); transition:opacity .45s var(--ease), transform .45s var(--ease); }
 .svc__row.is-active { transform:translateX(clamp(.5rem,1.5vw,1.6rem)); }
 .svc__row.is-active .svc__name::after { opacity:1; transform:translateX(0); }
+
+/* === Ajustes pedidos === */
+/* Hero — centralizar o statement na vertical (barra fixa embaixo) */
+.hero--fb .hero__fb { justify-content:center; }
+.hero--fb .hero__fbbar { position:absolute; left:var(--gx); right:var(--gx); bottom:clamp(1.4rem,3vh,2.4rem); margin:0; }
+
+/* Unidades — título centralizado */
+#unidades .sec__head { align-items:center; text-align:center; }
+#unidades .sec__h { margin-inline:auto; }
+
+/* Club — mais impacto: tipografia grande + imagem maior/mais dramática */
+.club__h { font-size:clamp(3rem,1rem + 6.5vw,7.5rem); line-height:.98; max-width:15ch; }
+.club__media { min-height:74vh; }
+
+/* Depoimentos — empilhado (pin-stack): cards visíveis, GSAP controla a posição */
+.tst2__card { opacity:1 !important; transform:none; pointer-events:auto; transition:none;
+  box-shadow:0 50px 100px -42px rgba(0,0,0,.75); }
+.tst2__nav { display:none; }
+@media (max-width:900px){
+  .tst2 { height:auto; overflow:visible; }
+  .tst2__cards { position:relative; inset:auto; display:flex; flex-direction:column; gap:1.4rem; place-items:initial; padding:16vh var(--gx); }
+  .tst2__card { position:relative; grid-area:auto; width:auto; }
+}

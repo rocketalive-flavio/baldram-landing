@@ -9,36 +9,22 @@ export function testimonialsStack() {
   const sec = $('[data-tst-stack]'); if (!sec) return;
   const cards = $$('.tst2__card', sec);
   if (cards.length < 2) { cards[0]?.classList.add('is-on'); return; }
+  if (reduced || !fine) return;   // touch/reduced: cards just flow (CSS handles it)
 
-  // subtle background settle as the section enters (skipped for reduced-motion)
+  // subtle background settle as the section enters
   const bg = $('.tst2__bg', sec);
-  if (bg && !reduced) gsap.fromTo(bg, { scale: 1.1 }, { scale: 1, ease: 'none',
+  if (bg) gsap.fromTo(bg, { scale: 1.12 }, { scale: 1, ease: 'none',
     scrollTrigger: { trigger: sec, start: 'top bottom', end: 'top top', scrub: true } });
 
-  // build dots
-  const nav = $('[data-tst-nav]', sec);
-  const dots = cards.map((_, i) => {
-    const b = document.createElement('button');
-    b.className = 'tst2__dot'; b.type = 'button';
-    b.setAttribute('aria-label', 'Depoimento ' + (i + 1));
-    nav && nav.appendChild(b);
-    return b;
+  // pinned card STACK: card 0 is shown; on scroll each next card slides up and
+  // stacks over the previous one (which shrinks + dims so it peeks behind).
+  gsap.set(cards, { yPercent: (i) => (i === 0 ? 0 : 120) });
+  const tl = gsap.timeline({ scrollTrigger: {
+    trigger: sec, start: 'top top', end: '+=' + (cards.length * 75) + '%',
+    pin: true, scrub: 0.5, anticipatePin: 1, invalidateOnRefresh: true } });
+  cards.forEach((card, i) => {
+    if (i === 0) return;
+    tl.to(card, { yPercent: 0, ease: 'power2.out' }, i - 1);
+    tl.to(cards[i - 1], { scale: 0.94, yPercent: -7, filter: 'brightness(.8)', ease: 'none' }, i - 1);
   });
-
-  let cur = -1, timer = null;
-  const DURATION = 5200;
-  const show = (i) => {
-    cur = (i + cards.length) % cards.length;
-    cards.forEach((c, j) => c.classList.toggle('is-on', j === cur));
-    dots.forEach((d, j) => d.classList.toggle('is-on', j === cur));
-  };
-  const stop = () => { if (timer) { clearInterval(timer); timer = null; } };
-  const start = () => { if (reduced) return; stop(); timer = setInterval(() => show(cur + 1), DURATION); };
-
-  dots.forEach((d, i) => d.addEventListener('click', () => { show(i); start(); }));
-  show(0);
-
-  // only auto-rotate while the section is on screen
-  ScrollTrigger.create({ trigger: sec, start: 'top bottom', end: 'bottom top',
-    onToggle: (s) => (s.isActive ? start() : stop()) });
 }
