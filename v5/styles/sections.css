@@ -561,7 +561,37 @@
 /* Unidades — título centralizado */
 #unidades .sec__head { align-items:center; text-align:center; }
 #unidades .sec__h { margin-inline:auto; }
-/* Club — sair do sticky-stack pra não cortar (seção normal) + tipografia grande */
-.stack-wrap > .club { position:static; min-height:auto; }
-.club__h { font-size:clamp(2.6rem,1rem + 5vw,6rem); max-width:14ch; }
-.club__media { min-height:64vh; }
+/* Club — FICA no sticky-stack (mantém o overlap da Filosofia entrando pequena e
+   crescendo), mas o conteúdo é compactado pra caber em 100svh e não cortar. */
+.club__in { padding-block:clamp(2rem,5vh,4.5rem); gap:1rem; justify-content:center; }
+.club__h { font-size:clamp(2.2rem,1rem + 4vw,5rem); line-height:1; max-width:14ch; }
+.club__p { font-size:.95rem; }
+.club__b { gap:.7rem; margin:.3rem 0 0; }
+.club__b li { padding-bottom:.7rem; }
+
+/* === Depoimentos — STACK (sticky puro, sem pin). Foto FIXA (fade toggle) + cards empilham por cima === */
+.tst2 { position:relative; height:auto; min-height:auto; overflow:visible; background:var(--ink); }
+.tst2__bg { position:fixed; inset:0; height:auto; width:auto; margin:0; z-index:0; opacity:0; transition:opacity .5s var(--ease); overflow:hidden; }
+.tst2__bg.is-on { opacity:1; }
+.tst2__bg img { width:100%; height:100%; object-fit:cover; }
+.tst2__bg::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(12,18,15,.5), rgba(12,18,15,.72)); }
+.tst2__meta { position:absolute; inset:0; z-index:2; height:auto; margin:0; padding:calc(var(--nav-h) + 1.4rem) var(--gx); display:flex; justify-content:space-between; align-items:flex-start; color:rgba(244,238,227,.85); pointer-events:none; }
+.tst2__cards { position:relative; inset:auto; display:block; place-items:initial; max-width:600px; margin:0 auto; padding:26vh var(--gx) 30vh; z-index:3; }
+.tst2__card { position:sticky; grid-area:auto; width:auto; margin:0 0 36vh; opacity:1 !important; transform:none !important; pointer-events:auto; transition:none; box-shadow:0 50px 100px -42px rgba(0,0,0,.8); }
+.tst2__card:nth-child(1){ top:21vh; } .tst2__card:nth-child(2){ top:24vh; } .tst2__card:nth-child(3){ top:27vh; }
+.tst2__card:last-child { margin-bottom:0; }
+.tst2__nav { display:none; }
+@media (max-width:900px){
+  .tst2__bg { position:relative; opacity:1; height:58vh; inset:auto; }
+  .tst2__cards { padding:8vh var(--gx); }
+  .tst2__card { position:relative; top:auto !important; margin-bottom:1.4rem; }
+}
+
+/* === CTAs — botões sólidos premium (preenchidos + lift + sombra), em vez de outline fraco === */
+.btn { border:0; background:var(--ink); color:var(--paper-0); padding:1.1em 2.1em; letter-spacing:.16em;
+  transition:background .4s var(--ease), transform .35s var(--ease), box-shadow .4s var(--ease); box-shadow:0 14px 34px -16px rgba(0,0,0,.45); }
+.btn:hover { background:var(--accent); transform:translateY(-2px); box-shadow:0 20px 46px -16px rgba(0,0,0,.5); }
+.btn--light { background:var(--paper-0); color:var(--ink); border:0; }
+.btn--light:hover { background:var(--accent); color:var(--paper-0); }
+.top__cta { border:1px solid var(--accent); background:var(--accent); color:var(--paper-0); transition:background .35s var(--ease), border-color .35s, color .35s; }
+.top__cta:hover { background:transparent; border-color:var(--paper-0); color:var(--paper-0); }

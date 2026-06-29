@@ -7,38 +7,10 @@ import { $, $$, reduced } from '../utils/dom.js';
 
 export function testimonialsStack() {
   const sec = $('[data-tst-stack]'); if (!sec) return;
-  const cards = $$('.tst2__card', sec);
-  if (cards.length < 2) { cards[0]?.classList.add('is-on'); return; }
-
-  // subtle background settle as the section enters (skipped for reduced-motion)
-  const bg = $('.tst2__bg', sec);
-  if (bg && !reduced) gsap.fromTo(bg, { scale: 1.1 }, { scale: 1, ease: 'none',
-    scrollTrigger: { trigger: sec, start: 'top bottom', end: 'top top', scrub: true } });
-
-  // build dots
-  const nav = $('[data-tst-nav]', sec);
-  const dots = cards.map((_, i) => {
-    const b = document.createElement('button');
-    b.className = 'tst2__dot'; b.type = 'button';
-    b.setAttribute('aria-label', 'Depoimento ' + (i + 1));
-    nav && nav.appendChild(b);
-    return b;
-  });
-
-  let cur = -1, timer = null;
-  const DURATION = 5200;
-  const show = (i) => {
-    cur = (i + cards.length) % cards.length;
-    cards.forEach((c, j) => c.classList.toggle('is-on', j === cur));
-    dots.forEach((d, j) => d.classList.toggle('is-on', j === cur));
-  };
-  const stop = () => { if (timer) { clearInterval(timer); timer = null; } };
-  const start = () => { if (reduced) return; stop(); timer = setInterval(() => show(cur + 1), DURATION); };
-
-  dots.forEach((d, i) => d.addEventListener('click', () => { show(i); start(); }));
-  show(0);
-
-  // only auto-rotate while the section is on screen
-  ScrollTrigger.create({ trigger: sec, start: 'top bottom', end: 'bottom top',
-    onToggle: (s) => (s.isActive ? start() : stop()) });
+  // Cards STACK via pure CSS (position:sticky) — no pin, so no conflict with the pinned
+  // galleries, and no margin tricks. The photo is FIXED behind and just fades in while
+  // the section fully owns the viewport.
+  const bg = $('.tst2__bg', sec); if (!bg) return;
+  ScrollTrigger.create({ trigger: sec, start: 'top top', end: 'bottom bottom',
+    onToggle: (s) => bg.classList.toggle('is-on', s.isActive) });
 }
