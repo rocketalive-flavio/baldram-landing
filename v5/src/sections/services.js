@@ -52,8 +52,8 @@ export function servicesIndex() {
       overlay.classList.toggle('is-on', s.isActive);
       if (s.isActive && s3d) {
         const t = N > 1 ? active / (N - 1) : 0;
-        gsap.fromTo(prog, { v: t - 0.8 }, { v: t, duration: 1.15, ease: 'power3.out',
-          overwrite: true, onUpdate: () => s3d.setProgress(prog.v) }); // bigger spin into place (~200°)
+        gsap.fromTo(prog, { v: t - 0.4 }, { v: t, duration: 1.15, ease: 'power3.out',
+          overwrite: true, onUpdate: () => s3d.setProgress(prog.v) }); // spin into place (~160°)
       }
     } });
 }

@@ -536,6 +536,6 @@
    explicit size also kills the WebGL canvas ballooning. */
 .svc__rot { overflow:visible; }
 .svc__canvas { position:fixed; top:0; left:50%; transform:translateX(-50%);
-  width:clamp(200px,24vw,360px); height:100svh; opacity:0; transition:opacity .5s var(--ease); z-index:2; pointer-events:none; }
+  width:clamp(240px,29vw,432px); height:100svh; opacity:0; transition:opacity .5s var(--ease); z-index:2; pointer-events:none; }
 .svc__canvas.is-on { opacity:1; }
 @media (max-width:900px){ .svc__canvas { display:none; } }
