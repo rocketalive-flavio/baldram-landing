@@ -44,14 +44,16 @@ export function servicesIndex() {
   // fade the fixed scissors-canvas overlay in/out with the section (present from the
   // first service to the last, always centred) — and SPIN IT IN on entrance so it's
   // already rotating the moment the section appears.
+  // only show the scissors once the dark Serviços section actually covers the centre
+  // (not while the previous cream section is still on screen)
   const overlay = $('.svc__canvas', sec);
-  if (overlay) ScrollTrigger.create({ trigger: sec, start: 'top 60%', end: 'bottom 40%',
+  if (overlay) ScrollTrigger.create({ trigger: sec, start: 'top 30%', end: 'bottom 65%',
     onToggle: (s) => {
       overlay.classList.toggle('is-on', s.isActive);
       if (s.isActive && s3d) {
         const t = N > 1 ? active / (N - 1) : 0;
-        gsap.fromTo(prog, { v: t - 1.3 }, { v: t, duration: 1.15, ease: 'power3.out',
-          overwrite: true, onUpdate: () => s3d.setProgress(prog.v) }); // ~140° spin into place
+        gsap.fromTo(prog, { v: t - 0.8 }, { v: t, duration: 1.15, ease: 'power3.out',
+          overwrite: true, onUpdate: () => s3d.setProgress(prog.v) }); // bigger spin into place (~200°)
       }
     } });
 }
