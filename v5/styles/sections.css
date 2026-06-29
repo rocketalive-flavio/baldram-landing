@@ -539,3 +539,17 @@
   width:clamp(240px,29vw,432px); height:100svh; opacity:0; transition:opacity .5s var(--ease); z-index:2; pointer-events:none; }
 .svc__canvas.is-on { opacity:1; }
 @media (max-width:900px){ .svc__canvas { display:none; } }
+
+/* Serviços — refined row diagramação (number as a top index, bigger name, more air)
+   + extra active/hover highlight (slide right + terracota arrow slides in) */
+.svc__row { display:grid; grid-template-columns:clamp(2rem,4vw,3.4rem) 1fr;
+  column-gap:clamp(1.2rem,2.6vw,2.8rem); align-items:start;
+  transition:opacity .5s var(--ease), transform .55s var(--ease); }
+.svc__n { align-self:start; padding-top:clamp(.35rem,.7vw,.7rem); transition:color .4s; }
+.svc__name { font-family:var(--font-display); font-weight:400; line-height:1.0;
+  font-size:clamp(1.7rem,1rem + 2.3vw,3.1rem); position:relative; display:inline-block; }
+.svc__d { color:rgba(244,238,227,.58); max-width:34ch; margin-top:clamp(.85rem,1.5vw,1.25rem); line-height:1.55; }
+.svc__name::after { content:"\2192"; margin-left:.55em; color:var(--accent); display:inline-block;
+  opacity:0; transform:translateX(-.45em); transition:opacity .45s var(--ease), transform .45s var(--ease); }
+.svc__row.is-active { transform:translateX(clamp(.5rem,1.5vw,1.6rem)); }
+.svc__row.is-active .svc__name::after { opacity:1; transform:translateX(0); }
