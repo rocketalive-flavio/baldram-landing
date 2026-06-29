@@ -576,3 +576,22 @@
   .tst2__cards { position:relative; inset:auto; display:flex; flex-direction:column; gap:1.4rem; place-items:initial; padding:16vh var(--gx); }
   .tst2__card { position:relative; grid-area:auto; width:auto; }
 }
+
+/* === Depoimentos: stack em CSS puro (sticky), SEM pin (não conflita com galerias) === */
+.tst2 { height:auto; min-height:auto; overflow:visible; position:relative; }
+.tst2__bg { position:sticky; top:0; inset:auto; height:100svh; margin-bottom:-100svh; z-index:0; }
+.tst2__meta { position:sticky; top:0; inset:auto; height:100svh; margin-bottom:-100svh; z-index:4; }
+.tst2__cards { position:relative; inset:auto; display:block; place-items:initial; max-width:600px; margin:0 auto; padding:26vh var(--gx) 34vh; z-index:3; }
+.tst2__card { position:sticky; top:23vh; grid-area:auto; width:auto; opacity:1 !important; transform:none !important; pointer-events:auto; margin-bottom:34vh; transition:none; box-shadow:0 50px 100px -42px rgba(0,0,0,.78); }
+.tst2__card:last-child { margin-bottom:0; }
+@media (max-width:900px){ .tst2__bg, .tst2__meta { margin-bottom:0; } .tst2__cards { display:flex; flex-direction:column; gap:1.4rem; margin-top:-100svh; padding-top:18vh; } .tst2__card { position:relative; top:auto; margin-bottom:0; } }
+
+/* === Club: sair do sticky-stack pra não cortar (seção normal, conteúdo cabe) === */
+.stack-wrap > .club { position:static; min-height:auto; }
+.club__h { font-size:clamp(2.6rem,1rem + 5vw,6rem); max-width:14ch; }
+.club__media { min-height:64vh; }
+
+/* fix: range do sticky do bg/meta dos depoimentos (cards sobem por cima) */
+.tst2__bg { margin-bottom:0; }
+.tst2__meta { margin-bottom:0; margin-top:-100svh; }
+.tst2__cards { margin-top:-100svh; }
