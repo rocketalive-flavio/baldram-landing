@@ -6,9 +6,9 @@
   <title>Baldram — Club Barbershop · A base para uma imagem pessoal sólida</title>
   <meta name="description" content="Mais que uma barbearia, a Baldram é um clube masculino criado para homens que valorizam cuidado, presença e uma imagem sempre alinhada." />
   <meta name="theme-color" content="#F4EEE3" />
-  <link rel="stylesheet" href="styles/tokens.css" />
-  <link rel="stylesheet" href="styles/base.css" />
-  <link rel="stylesheet" href="styles/sections.css" />
+  <link rel="stylesheet" href="styles/tokens.css?v=11" />
+  <link rel="stylesheet" href="styles/base.css?v=11" />
+  <link rel="stylesheet" href="styles/sections.css?v=11" />
   <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -17,6 +17,7 @@
 
   <!-- Preloader -->
   <div class="pl" data-pl aria-hidden="true">
+    <div class="pl__sym" aria-hidden="true"></div>
     <div class="pl__w"><span class="ln-i" data-pl-w>Baldram</span></div>
     <div class="pl__c" data-pl-c>0</div>
     <div class="pl__bar" data-pl-bar></div>
@@ -212,6 +213,7 @@
           <p class="tst2__quote">Não é só o corte. É a experiência inteira — chegada, café, atendimento, acabamento.</p>
           <footer class="tst2__by"><b>Henrique S.</b><span class="mono">Membro do Club · Brooklin</span></footer>
         </div></article>
+        <div class="tst2__end" aria-hidden="true"></div>
       </div>
       <div class="tst2__nav" data-tst-nav aria-label="Navegação dos depoimentos"></div>
     </section>
@@ -243,16 +245,15 @@
 
   <!-- FOOTER -->
   <footer class="ft">
-    <div class="ft__wm">Baldram</div>
+    <div class="ft__wm" role="img" aria-label="Baldram — Club Barbershop"></div>
     <div class="ft__cols">
       <div class="ft__col"><span class="mono">Navegação</span><a href="#quem-somos">Quem somos</a><a href="#servicos">Serviços</a><a href="#club">Club</a><a href="#barbeiros">Barbeiros</a></div>
       <div class="ft__col"><span class="mono">Unidades</span><a href="#unidades">Brooklin · SP</a><a href="#unidades">São Miguel · SP</a><a href="#unidades">Agendar →</a></div>
       <div class="ft__col"><span class="mono">Contato</span><a href="#">Instagram @baldram.club</a><a href="#">WhatsApp</a><a href="#">contato@baldram.club</a></div>
-      <div class="ft__col ft__tag"><span class="mono">Manifesto</span><p>A base para uma imagem pessoal sólida.</p></div>
     </div>
     <div class="ft__b"><span class="mono">Baldram Club Barbershop — Est. 2015</span><span class="mono">Clássico na essência, atual na atitude.</span></div>
   </footer>
 
-  <script type="module" src="src/main.js"></script>
+  <script type="module" src="src/main.js?v=11"></script>
 </body>
 </html>

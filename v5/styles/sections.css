@@ -179,11 +179,12 @@
 
 .ft { border-top:1px solid var(--ink); padding:clamp(3rem,6vw,5rem) var(--gx) 2rem; }
 
-.ft__wm { font-family:var(--font-display); text-transform:uppercase; font-size:clamp(3rem,12vw,11rem); line-height:.85; letter-spacing:.01em; }
+.ft__wm { width:min(74%,340px); aspect-ratio:2072/626; margin:0 auto; background:currentColor;
+  -webkit-mask:url(/assets/logos/01.svg) center/contain no-repeat; mask:url(/assets/logos/01.svg) center/contain no-repeat; }
 
 .ft__cols { display:grid; gap:2rem; margin:clamp(2rem,5vw,4rem) 0; }
 
-@media (min-width:760px){ .ft__cols{ grid-template-columns:repeat(4,1fr); } }
+@media (min-width:760px){ .ft__cols{ grid-template-columns:repeat(3,1fr); } }
 
 .ft__col { display:flex; flex-direction:column; gap:.55rem; align-items:flex-start; }
 
@@ -315,7 +316,7 @@
 
 .hero--fb .hero__statement { font-family:var(--font-display); font-weight:400; color:var(--paper-0); font-size:clamp(1.6rem,1rem + 2vw,2.8rem); line-height:1.05; max-width:18ch; margin-top:.6rem; }
 
-.hero--fb .hero__statement em { color:var(--accent); font-style:italic; }
+.hero--fb .hero__statement em { color:var(--paper-0); font-style:italic; }
 
 .hero--fb .hero__scroll { display:inline-flex; align-items:center; gap:.6rem; color:rgba(244,238,227,.6); }
 
@@ -422,7 +423,7 @@
 
 .hero--fb .hero__statement--r { text-align:right; }
 
-.hero--fb .hero__statement em { color:var(--accent); font-style:italic; }
+.hero--fb .hero__statement em { color:var(--paper-0); font-style:italic; }
 
 .hero__fbbar { position:relative; z-index:2; display:flex; justify-content:space-between; align-items:center; gap:1.5rem; margin-top:1.1rem; padding-top:1.1rem; border-top:1px solid rgba(244,238,227,.18); }
 
@@ -510,10 +511,7 @@
 
 .un__g { max-width:1440px; margin-left:auto; margin-right:auto; }
 
-.tst2__card { opacity:0; transform:translateY(24px); pointer-events:none;
-  transition:opacity .85s cubic-bezier(.16,1,.3,1), transform .85s cubic-bezier(.16,1,.3,1); }
-
-.tst2__card.is-on { opacity:1; transform:translateY(0); pointer-events:auto; }
+/* (old crossfade .tst2__card opacity/is-on rules removed — the deck below owns the cards) */
 
 .tst2__nav { position:absolute; left:0; right:0; bottom:clamp(1.6rem,5vh,3.4rem); z-index:4;
   display:flex; gap:.4rem; justify-content:center; }
@@ -528,7 +526,6 @@
 
 .tst2__dot:hover::before { background:rgba(244,238,227,.7); }
 
-@media (prefers-reduced-motion: reduce){ .tst2__card{ transition:opacity .2s linear; transform:none; } }
 
 /* Scissors CANVAS as a fixed centred overlay so it stays at viewport centre for every
    service (first → last). .svc__rot stays IN the grid (reserves the empty middle column
@@ -569,22 +566,29 @@
 .club__b { gap:.7rem; margin:.3rem 0 0; }
 .club__b li { padding-bottom:.7rem; }
 
-/* === Depoimentos — STACK (sticky puro, sem pin). Foto FIXA (fade toggle) + cards empilham por cima === */
+/* === Depoimentos — DECK (painéis sticky 100svh). Foto STICKY (clipa na seção, nunca
+   vaza) + cada card sobe e empilha por cima do anterior, que afunda. O último também
+   afunda graças ao sentinel (.tst2__end) no fim. === */
 .tst2 { position:relative; height:auto; min-height:auto; overflow:visible; background:var(--ink); }
-.tst2__bg { position:fixed; inset:0; height:auto; width:auto; margin:0; z-index:0; opacity:0; transition:opacity .5s var(--ease); overflow:hidden; }
-.tst2__bg.is-on { opacity:1; }
+.tst2__bg { position:sticky; top:0; height:100svh; width:100%; margin:0; z-index:0; overflow:hidden; }
 .tst2__bg img { width:100%; height:100%; object-fit:cover; }
-.tst2__bg::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(12,18,15,.5), rgba(12,18,15,.72)); }
+.tst2__bg::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(12,18,15,.42), rgba(12,18,15,.68)); }
 .tst2__meta { position:absolute; inset:0; z-index:2; height:auto; margin:0; padding:calc(var(--nav-h) + 1.4rem) var(--gx); display:flex; justify-content:space-between; align-items:flex-start; color:rgba(244,238,227,.85); pointer-events:none; }
-.tst2__cards { position:relative; inset:auto; display:block; place-items:initial; max-width:600px; margin:0 auto; padding:26vh var(--gx) 30vh; z-index:3; }
-.tst2__card { position:sticky; grid-area:auto; width:auto; margin:0 0 36vh; opacity:1 !important; transform:none; transform-origin:center top; will-change:transform, filter; pointer-events:auto; transition:none; box-shadow:0 50px 100px -42px rgba(0,0,0,.8); }
-.tst2__card:nth-child(1){ top:21vh; } .tst2__card:nth-child(2){ top:24vh; } .tst2__card:nth-child(3){ top:27vh; }
-.tst2__card:last-child { margin-bottom:0; }
+.tst2__cards { position:relative; display:block; max-width:none; margin:-100svh 0 0; padding:0; z-index:3; }
+.tst2__card { position:sticky; top:0; height:100svh; width:auto; margin:0; display:grid; place-items:center; padding:0 var(--gx); transform:none; opacity:1; pointer-events:none; }
+.tst2__inner { width:min(600px,92vw); border-radius:0; transform-origin:center top; will-change:transform, filter; pointer-events:auto; box-shadow:0 50px 110px -42px rgba(0,0,0,.85); }
+/* trailing spacer — gives the LAST card scroll-room so it stays pinned and can
+   sink back (stack) as the section ends, instead of just scrolling away. */
+.tst2__end { height:100svh; pointer-events:none; }
 .tst2__nav { display:none; }
 @media (max-width:900px){
-  .tst2__bg { position:relative; opacity:1; height:58vh; inset:auto; }
-  .tst2__cards { padding:8vh var(--gx); }
-  .tst2__card { position:relative; top:auto !important; margin-bottom:1.4rem; }
+  .tst2 { overflow:clip; }
+  .tst2__bg { position:relative; height:52vh; }
+  .tst2__cards { margin-top:0; }
+  .tst2__card { position:relative; height:auto; place-items:stretch; padding:6vh var(--gx) 0; }
+  .tst2__card:last-child { padding-bottom:6vh; }
+  .tst2__inner { width:auto; }
+  .tst2__end { display:none; }
 }
 
 /* === CTAs — botões sólidos premium (preenchidos + lift + sombra), em vez de outline fraco === */

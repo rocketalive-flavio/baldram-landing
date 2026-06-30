@@ -39,7 +39,10 @@ body.cursoron, body.cursoron a, body.cursoron button{ cursor:none; }
 
 @media (hover:none){ .cur,.cur-r{ display:none; } }
 
-.pl{ position:fixed; inset:0; z-index:100; background:var(--ink); color:var(--paper-0); display:grid; place-items:center; }
+.pl{ position:fixed; inset:0; z-index:100; background:var(--ink); color:var(--paper-0); display:flex; flex-direction:column; align-items:center; justify-content:center; }
+
+.pl__sym{ width:clamp(52px,7vw,92px); aspect-ratio:352/366; background:var(--paper-0); margin-bottom:clamp(1rem,2.2vw,1.8rem);
+  -webkit-mask:url(/assets/logos/mono.svg) center/contain no-repeat; mask:url(/assets/logos/mono.svg) center/contain no-repeat; }
 
 .pl__w{ font-family:var(--font-display); text-transform:uppercase; font-size:clamp(2.4rem,9vw,7rem); line-height:1; letter-spacing:.02em; overflow:hidden; }
 
@@ -50,7 +53,7 @@ body.cursoron, body.cursoron a, body.cursoron button{ cursor:none; }
 .pl__bar{ position:absolute; left:0; bottom:0; height:2px; width:100%; background:var(--accent); transform:scaleX(0); transform-origin:left; }
 
 .top{ position:fixed; inset:0 0 auto 0; z-index:50; height:var(--nav-h); display:flex; align-items:center; justify-content:space-between;
-  padding:0 var(--gx); border-bottom:1px solid var(--rule); background:rgba(244,238,227,.82); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+  padding:0 var(--gx); background:transparent; }
 
 .top__l{ display:flex; align-items:baseline; gap:1rem; }
 
@@ -115,16 +118,24 @@ main > *, .ft { position:relative; z-index:2; }
 
 .wm-mono img { width:100%; height:auto; }
 
-.top { position:fixed; inset:0 0 auto 0; z-index:50; height:var(--nav-h); display:grid; grid-template-columns:1fr auto 1fr; align-items:center; padding:0 var(--gx);
-  background:transparent; color:var(--paper-0); border-bottom:1px solid transparent; transition:background .45s var(--ease), backdrop-filter .45s, border-color .45s; }
+.top { position:fixed; inset:0 0 auto 0; z-index:50; height:var(--nav-h); display:grid; grid-template-columns:1fr auto 1fr; align-items:center; padding:clamp(.7rem,1.8vh,1.5rem) var(--gx) 0;
+  background:transparent; color:var(--paper-0); transition:color .45s var(--ease); }
 
-.top.is-stuck { background:rgba(16,24,20,.72); backdrop-filter:blur(14px) saturate(1.1); border-bottom-color:rgba(244,238,227,.12); }
+/* soft fading scrim — NO line/edge of any kind: a tint + blur that dissolves
+   completely and gradually to transparent toward the bottom. */
+.top::before { content:""; position:absolute; inset:0; bottom:-90%; z-index:-1; pointer-events:none;
+  background:linear-gradient(to bottom, rgba(12,18,15,.85), rgba(12,18,15,0));
+  -webkit-backdrop-filter:blur(10px) saturate(1.05); backdrop-filter:blur(10px) saturate(1.05);
+  -webkit-mask:linear-gradient(to bottom, #000 0%, transparent 95%); mask:linear-gradient(to bottom, #000 0%, transparent 95%);
+  opacity:0; transition:opacity .5s var(--ease); }
+
+.top.is-stuck::before { opacity:1; }
 
 .top__side { display:flex; align-items:center; gap:clamp(1rem,2vw,2.2rem); }
 
 .top__side--r { justify-content:flex-end; }
 
-.top__logo { justify-self:center; width:clamp(116px,11vw,170px); height:30px; background:currentColor;
+.top__logo { justify-self:center; width:clamp(150px,14vw,210px); height:40px; background:currentColor;
   -webkit-mask:url(/assets/logos/nav-logo.svg) center/contain no-repeat; mask:url(/assets/logos/nav-logo.svg) center/contain no-repeat; }
 
 .top__side a.mono { color:var(--paper-0); transition:color .3s; }
@@ -135,8 +146,17 @@ main > *, .ft { position:relative; z-index:2; }
 
 .top__cta:hover { background:var(--paper-0); color:var(--ink); }
 
-@media (max-width:760px){ .top{ grid-template-columns:1fr auto 1fr; } .top__side a:not(.top__cta){ display:none; } }
+@media (max-width:760px){
+  .top{ grid-template-columns:auto 1fr auto; }
+  .top__side a:not(.top__cta){ display:none; }
+  .top__cta{ padding:.6em 1em; font-size:.82rem; }
+}
 
 .top__logo { transition:width .45s var(--ease), height .45s var(--ease); }
 
-.top:not(.is-stuck) .top__logo { width:clamp(170px,18vw,300px); height:46px; }
+.top:not(.is-stuck) .top__logo { width:clamp(220px,23vw,380px); height:62px; }
+
+/* mobile logo cap — placed AFTER the not-stuck rule so it wins by source order */
+@media (max-width:760px){
+  .top__logo, .top:not(.is-stuck) .top__logo { width:clamp(112px,30vw,148px); height:36px; justify-self:start; }
+}

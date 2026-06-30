@@ -9,7 +9,7 @@ import { marquee, scrollFill, stackSections } from './animations/scroll-fx.js';
 import { heroSequence } from './sections/hero.js';
 import { preloader } from './sections/preloader.js';
 import { servicesIndex } from './sections/services.js';
-import { testimonialsStack } from './sections/testimonials.js';
+import { testimonialsStack } from './sections/testimonials.js?v=11';
 import { hscroll } from './sections/gallery.js';
 import { navScroll } from './sections/nav.js';
 
