@@ -6,7 +6,7 @@ import { ScrollTrigger } from './lib/gsap.js';
 import { cursor, magnetic } from './animations/interaction.js';
 import { reveals, frameParallax, sectionReveal } from './animations/reveals.js';
 import { marquee, scrollFill, stackSections } from './animations/scroll-fx.js';
-import { heroSequence } from './sections/hero.js';
+import { heroSymbol3D } from './sections/hero.js';
 import { preloader } from './sections/preloader.js';
 import { servicesIndex } from './sections/services.js';
 import { testimonialsStack } from './sections/testimonials.js?v=11';
@@ -21,7 +21,7 @@ function boot() {
   preloader().then(async () => {
     await reveals();
     stackSections();
-    heroSequence();
+    heroSymbol3D();
     marquee();
     servicesIndex();
     testimonialsStack();

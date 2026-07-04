@@ -5,8 +5,8 @@
   --paper-1:#ECE3D2;          /* panel / alt */
   --ink:#16241E;             /* near-black (brand green) */
   --ink-1:#46524B;           /* soft ink */
-  --accent:#A5704C;          /* terracota */
-  --accent-d:#8A5A3A;
+  --accent:#D0BE96;          /* bege/areia — destaque dos textos */
+  --accent-d:#B6A374;
   --rule:rgba(22,36,30,.16);
   --rule-2:rgba(22,36,30,.38);
   --font-display:'Instrument Serif', Georgia, serif;
@@ -15,4 +15,14 @@
   --nav-h:clamp(4.6rem, 8.5vh, 6.2rem);
   --ease:cubic-bezier(.16,1,.3,1);
 }
-:root{ --bordo:#491025; --bordo-d:#340917; }
+:root{ --bordo:#491025; --bordo-d:#340917; --bordo-btn:#5A1020; }
+/* Paleta sombria — base verde profunda (80%), creme/terracota/bordô como acento (20%) */
+:root{
+  --bg-0:#0e1712;            /* base sombria da página */
+  --bg-1:#16241E;            /* seção verde (= --ink) */
+  --bg-2:#1a2b23;            /* painel/plate sobre escuro */
+  --cream-1:rgba(244,238,227,.66); /* texto suave sobre escuro */
+  --cream-2:rgba(244,238,227,.42); /* texto mais apagado */
+  --rule-l:rgba(244,238,227,.14);
+  --rule-l2:rgba(244,238,227,.3);
+}
