@@ -670,3 +670,35 @@
 
 /* Grão visível sobre o escuro */
 .grain { mix-blend-mode:soft-light; opacity:.09; }
+
+/* ============================================================================
+   MOBILE — hero: no desktop o B fica absoluto no centro e o statement se espalha
+   nas bordas; no celular isso colide. Aqui o B volta pro fluxo (acima) e o
+   statement empilha centralizado. + ajustes finos de respiro.
+   ============================================================================ */
+@media (max-width:640px){
+  .hero--3d .hero__fb { justify-content:center; gap:clamp(1.1rem,4vh,2.2rem);
+    padding:calc(var(--nav-h) + 2vh) var(--gx) clamp(4.5rem,12vh,6rem); }
+  .hero__c3d { position:relative; left:auto; top:auto; transform:none; margin:0 auto;
+    width:86vw; height:38vh; }
+  .hero--3d .hero__fbfoot { position:relative; z-index:2; flex-direction:column;
+    align-items:center; justify-content:center; gap:.05em; text-align:center; padding:0; border:0; }
+  .hero--fb .hero__statement,
+  .hero--fb .hero__statement--l,
+  .hero--fb .hero__statement--r { text-align:center; max-width:24ch; margin:0;
+    font-size:clamp(1.5rem,5.6vw,2.15rem); line-height:1.08; }
+  .hero__fbbar { flex-direction:column; align-items:center; gap:.4rem; text-align:center;
+    bottom:clamp(1rem,2.6vh,1.6rem); }
+  .hero__fbbar .hero__scroll { display:none; }
+}
+
+/* Galerias horizontais: em telas estreitas, garante o scroll por toque mesmo
+   sem depender só de (hover:none) — largura de item confortável no dedo. */
+@media (max-width:640px){
+  .gal2, .bg { height:auto; padding:6.5rem 0 3rem; }
+  .gal2__track, .bg__track { overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; }
+  .gal2__item, .bg__item { scroll-snap-align:center; }
+  .gal2__item { width:78vw; height:64vh; }
+  .bg__item { width:74vw; }
+  .gal2__head, .bg__head { width:auto; }
+}
